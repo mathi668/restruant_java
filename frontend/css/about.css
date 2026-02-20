@@ -1,0 +1,283 @@
+/* =========================
+   Base + Theme
+========================= */
+:root{
+  --bg: #0b0f14;
+  --card: rgba(255,255,255,0.08);
+  --card2: rgba(255,255,255,0.12);
+  --text: #eaf0f6;
+  --muted: rgba(234,240,246,0.72);
+  --line: rgba(255,255,255,0.12);
+  --shadow: 0 18px 60px rgba(0,0,0,0.35);
+  --radius: 18px;
+  --accent: #ffb703;
+  --accent2: #fb8500;
+  --max: 1100px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,183,3,0.18), transparent 55%),
+    radial-gradient(900px 450px at 100% 0%, rgba(251,133,0,0.18), transparent 55%),
+    radial-gradient(900px 700px at 60% 120%, rgba(56,189,248,0.10), transparent 55%),
+    var(--bg);
+  line-height: 1.6;
+}
+
+/* =========================
+   Navbar (Advanced)
+========================= */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  padding: 14px 16px;
+
+  background: rgba(10, 14, 20, 0.62);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav b{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  margin-right: auto; /* push links right */
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.nav a{
+  color: var(--text);
+  text-decoration:none;
+  font-size: 14px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.nav a:hover{
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+
+.nav a:active{
+  transform: translateY(0);
+}
+/* =========================
+   Layout Helpers
+========================= */
+section{
+  padding: 36px 16px;
+}
+
+.aboutsec .about,
+.aboutchef .chef-int,
+.aboutvis .main-res{
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.title{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 22px 16px 0;
+}
+
+/* =========================
+   About Story Card
+========================= */
+.aboutsec .about{
+  background: linear-gradient(135deg, rgba(255,183,3,0.10), rgba(255,255,255,0.06));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.aboutsec .about::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(420px 260px at 20% 0%, rgba(255,183,3,0.18), transparent 55%),
+    radial-gradient(380px 260px at 90% 30%, rgba(251,133,0,0.12), transparent 60%);
+  pointer-events:none;
+}
+
+.about-int{
+  position: relative;
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.about-int::first-letter{
+  font-size: 42px;
+  font-weight: 800;
+  float: left;
+  line-height: 1;
+  margin: 6px 10px 0 0;
+  color: var(--accent);
+}
+
+/* =========================
+   Chef Section (Cards Grid)
+========================= */
+.aboutchef{
+  padding-top: 10px;
+}
+
+.chef-int{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chef{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: 220ms ease;
+}
+
+.chef:hover{
+  transform: translateY(-6px);
+  background: var(--card2);
+}
+
+.chef img{
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display:block;
+  filter: contrast(1.05) saturate(1.05);
+}
+
+.chef-head{
+  margin: 14px 16px 8px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.chef-para{
+  margin: 0 16px 18px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* =========================
+   Mission / Values
+========================= */
+.aboutvis{
+  padding-top: 8px;
+}
+
+.main-res{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mis, .val{
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px;
+  position: relative;
+}
+
+.mis::after, .val::after{
+  content:"";
+  position:absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,183,3,0.55), rgba(251,133,0,0.15));
+  filter: blur(0.2px);
+  opacity: 0.85;
+}
+
+.mis-head, .mis-val{
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+.mis p, .val p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.8px;
+}
+
+/* =========================
+   Footer
+========================= */
+footer{
+  border-top: 1px solid var(--line);
+  padding: 26px 16px;
+  background: rgba(0,0,0,0.25);
+}
+
+.foot{
+  max-width: var(--max);
+  margin: 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.add{
+  margin:0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cont{
+  margin:0;
+  font-size: 22px;
+  letter-spacing: .5px;
+  color: var(--text);
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px){
+  .chef-int, .main-res{
+    grid-template-columns: 1fr;
+  }
+  .chef img{ height: 220px; }
+}
+
+@media (max-width: 520px){
+  .nav b{ font-size: 16px; }
+  .nav a{ font-size: 13px; padding: 8px 10px; }
+  .aboutsec .about{ padding: 18px 16px; }
+  .about-int{ font-size: 14.5px; }
+  .cont{ font-size: 18px; }
+}

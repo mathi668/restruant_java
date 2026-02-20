@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Orders</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="nav">
+    <a href="index.html">⬅ Menu</a>
+    <b>Admin Orders</b>
+  </div>
+
+  <div class="card">
+    <label class="small">Filter by Status:</label>
+    <select id="statusFilter" onchange="applyFilter()">
+      <option value="ALL">ALL</option>
+      <option value="PLACED">PLACED</option>
+      <option value="PREPARING">PREPARING</option>
+      <option value="DELIVERED">DELIVERED</option>
+      <option value="CANCELLED">CANCELLED</option>
+    </select>
+
+    <span style="margin-left:12px;"></span>
+
+    <label class="small">Search:</label>
+    <input
+      id="searchBox"
+      placeholder="Order ID / Name / Phone"
+      style="max-width:260px"
+      oninput="applyFilter()"
+    />
+
+    <button style="margin-left:8px" onclick="reloadOrders()">Refresh</button>
+    <button class="danger" style="margin-left:8px" onclick="clearSearch()">Clear</button>
+
+    <p class="small" id="count" style="margin-top:10px;"></p>
+  </div>
+
+  <div id="adminOrders" class="grid"></div>
+
+  <script src="js/admin-orders.js"></script>
+</body>
+</html>

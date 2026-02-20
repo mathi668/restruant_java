@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cart</title>
+  <link rel="stylesheet" href="css/card.css" />
+</head>
+<body>
+  <div class="nav">
+    <a href="index.html">⬅ Menu</a>
+        <a href="about.html">About</a>
+    <b>Cart 🛒</b>
+  <!--  <a href="orders.html">My Orders</a> - -->
+  </div>
+
+  <div class="card">
+    <h2>Customer Details</h2>
+    <input id="cname" placeholder="Name" />
+    <input id="cphone" placeholder="Phone" />
+    <textarea id="caddr" placeholder="Address"></textarea>
+  </div>
+
+  <h3 class="title">Cart Items</h3>
+  <div id="cartBox" class="card"></div>
+
+  <div class="card">
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="placeOrder()">Place Order ✅</button>
+    <button class="danger" onclick="clearCart()">Clear Cart</button>
+    <p id="msg" class="small"></p>
+  </div>
+  <footer>
+        <div class="foot">
+            <p class="add"> No.72 Kamaraj road, Thoothukudi</p>
+            <h2 class="cont">9876543210</h2>
+        </div>
+    </footer>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>
